@@ -1,0 +1,22 @@
+﻿name: TetrisIOS
+options:
+  bundleIdPrefix: com.dracon
+  deploymentTarget:
+    iOS: '15.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+targets:
+  TetrisIOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: TetrisIOS
+    info:
+      path: TetrisIOS/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dracon.tetrisios
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
