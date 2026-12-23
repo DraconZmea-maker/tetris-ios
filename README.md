@@ -3,18 +3,28 @@
 Простой мобильный Тетрис для iPhone на **SwiftUI**.
 
 ## Что есть
-- Простое и понятное управление (кнопки влево/вправо/поворот/вниз + падение)
-- Счёт, уровень, линии
-- Пауза / рестарт
+- Поле 10×20, счёт / линии / уровень
 - Следующая фигура
-- Управление свайпами и тапом по полю
+- Кнопки: влево, вправо, поворот, вниз, сброс
+- Свайпы / тап для управления
+- Пауза и рестарт, экран окончания игры
 
-## Сборка IPA (неподписанный)
-Репозиторий настроен на GitHub Actions (`macos-15-intel`), workflow собирает **unsigned `.ipa`** как artifact.
+## Сборка неподписанного IPA
 
-1. Откройте вкладку **Actions** в репозитории
-2. Запустите workflow **Build Unsigned IPA** (или дождитесь запуска на push)
-3. Скачайте artifact `TetrisIOS-unsigned-ipa`
-4. Подпишите IPA самостоятельно на iPhone (как вы обычно делаете)
+На Windows собрать iOS IPA нельзя, поэтому сборка идёт в облаке на macOS.
 
-> На Windows собрать iOS IPA нельзя — сборка выполняется на macOS runner в GitHub Actions.
+### Вариант 1: Codemagic (работает без GitHub Actions)
+GitHub Actions hosted macOS-runner'ы сейчас не выделяют job'ы для этого аккаунта,
+поэтому основной рабочий путь — **Codemagic** (бесплатный тариф, macOS M2):
+
+1. Откройте https://codemagic.io и войдите через GitHub (аккаунт `DraconZmea-maker`).
+2. **Add application** → выберите репозиторий `tetris-ios`.
+3. Codemagic сам подхватит `codemagic.yaml` (workflow **ios-unsigned**).
+4. Нажмите **Start new build** → дождитесь окончания.
+5. Скачайте артефакт **`TetrisIOS-unsigned.ipa`**.
+6. Подпишите IPA сами на iPhone.
+
+### Вариант 2: GitHub Actions
+В репозитории есть workflow'ы `.github/workflows/build-ipa.yml` и
+`build-ipa-macos26-intel.yml`. Но если GitHub не выделяет runner
+(`The job was not acquired by Runner of type hosted`), используйте Codemagic.

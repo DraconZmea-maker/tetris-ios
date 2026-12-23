@@ -1,0 +1,47 @@
+﻿workflows:
+  ios-unsigned:
+    name: Build Unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+      vars:
+        XCODE_PROJECT: "TetrisIOS.xcodeproj"
+        XCODE_SCHEME: "TetrisIOS"
+    scripts:
+      - name: Show Xcode version
+        script: |
+          xcodebuild -version
+          sw_vers
+      - name: Build unsigned .app
+        script: |
+          set -euo pipefail
+          xcodebuild \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_STYLE=Manual \
+            DEVELOPMENT_TEAM="" \
+            PRODUCT_BUNDLE_IDENTIFIER=com.dracon.tetrisios \
+            clean build
+      - name: Package unsigned IPA
+        script: |
+          set -euo pipefail
+          APP_PATH="build/Build/Products/Release-iphoneos/TetrisIOS.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "App not found at $APP_PATH"
+            ls -R build/Build/Products || true
+            exit 1
+          fi
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry TetrisIOS-unsigned.ipa Payload
+          ls -lah TetrisIOS-unsigned.ipa
+    artifacts:
+      - TetrisIOS-unsigned.ipa
